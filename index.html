@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taç Mutfak | Kahve Köşeleri ve Mutfak Dolapları</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FAF7F2',
+                        anthracite: '#1E242B',
+                        wood: {
+                            50: '#F7F3EE',
+                            100: '#EDE4D8',
+                            200: '#D8C5AE',
+                            500: '#9C6B3F',
+                            600: '#7D532E',
+                            700: '#5E3E22',
+                            800: '#422B17',
+                        },
+                        whatsapp: '#25D366',
+                        whatsappDark: '#1DA851',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .product-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 30px -10px rgba(30, 36, 43, 0.14);
+        }
+        .filter-btn.active {
+            background-color: #1E242B;
+            color: #FFFFFF;
+            border-color: #1E242B;
+        }
+    </style>
+</head>
+<body class="bg-cream text-anthracite antialiased selection:bg-wood-200 selection:text-anthracite">
+
+    <!-- Üst Bilgi Barı -->
+    <div class="bg-anthracite text-white text-xs sm:text-sm py-2.5 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-center sm:text-left">
+                <i class="fa-solid fa-kitchen-set text-wood-200"></i>
+                <span>Kahve Köşeleri &amp; Mutfak Dolapları — Hızlı Bilgi ve Sipariş Hattı</span>
+            </div>
+            <div class="flex items-center gap-4 font-semibold">
+                <a href="tel:05418444403" class="hover:text-wood-200 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>0541 844 44 03</span>
+                </a>
+                <a href="https://wa.me/905418444403?text=Merhaba%2C%20Ta%C3%A7%20Mutfak%20%C3%BCr%C3%BCnleri%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="text-whatsapp hover:underline flex items-center gap-1">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ana Navigasyon -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-anthracite text-white flex items-center justify-center font-extrabold text-lg shadow-sm group-hover:bg-wood-600 transition">
+                    TM
+                </div>
+                <div>
+                    <span class="block text-lg sm:text-xl font-extrabold tracking-tight text-anthracite">Taç Mutfak</span>
+                    <span class="block text-[11px] sm:text-xs font-medium text-wood-600">Dolap &amp; Kahve Köşesi Kataloğu</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-7">
+                <a href="#urunler" onclick="filterProducts('all')" class="text-sm font-semibold text-gray-600 hover:text-wood-600 transition">Modeller &amp; Ölçüler</a>
+                <a href="#urunler" onclick="filterProducts('kahve')" class="text-sm font-semibold text-gray-600 hover:text-wood-600 transition">Kahve Köşeleri</a>
+                <a href="#fiyat-listesi" class="text-sm font-semibold text-gray-600 hover:text-wood-600 transition">Fiyat Listesi</a>
+                <a href="#guven" class="text-sm font-semibold text-gray-600 hover:text-wood-600 transition">Neden Biz?</a>
+            </nav>
+
+            <div class="flex items-center gap-2.5">
+                <a href="tel:05418444403" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm font-semibold text-anthracite hover:border-anthracite transition">
+                    <i class="fa-solid fa-phone text-wood-600"></i>
+                    <span>0541 844 44 03</span>
+                </a>
+                <a href="https://wa.me/905418444403?text=Merhaba%2C%20Ta%C3%A7%20Mutfak%20katalo%C4%9Fundaki%20%C3%BCr%C3%BCnler%20hakk%C4%B1nda%20detayl%C4%B1%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-whatsapp hover:bg-whatsappDark text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Hızlı İletişim</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Bölümü -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-wood-50 via-cream to-wood-100/70 border-b border-wood-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-6">
+                <div class="inline-flex items-center gap-2 bg-white px-3.5 py-1.5 rounded-full border border-wood-200 text-xs sm:text-sm font-semibold text-wood-700 shadow-2xs">
+                    <i class="fa-solid fa-ruler-combined text-wood-500"></i>
+                    <span>Kahve Köşeleri &amp; 105 cm - 305 cm Mutfak Dolapları</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-anthracite leading-tight tracking-tight">
+                    Evinize ve Mutfağınıza Uygun <span class="text-wood-600">Şık Dolap &amp; Kahve Köşesi</span> Modelleri
+                </h1>
+
+                <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-2xl">
+                    Farklı ölçü seçeneklerindeki mutfak dolaplarımızı, kiler ve ek dolaplarımızı ve kahve köşesi modellerimizi inceleyin. Beğendiğiniz ürün için tek tıkla <strong>0541 844 44 03</strong> numaramızdan WhatsApp veya telefonla hemen ulaşın.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
+                    <a href="#urunler" class="inline-flex items-center justify-center gap-2 bg-anthracite hover:bg-wood-800 text-white font-semibold px-6 py-3.5 rounded-xl shadow transition">
+                        <span>Modelleri İncele</span>
+                        <i class="fa-solid fa-arrow-down text-sm"></i>
+                    </a>
+                    <a href="https://wa.me/905418444403?text=Merhaba%2C%20mutfak%20dolab%C4%B1%20ve%20kahve%20k%C3%B6%C5%9Fesi%20modelleri%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappDark text-white font-bold px-6 py-3.5 rounded-xl shadow transition">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>WhatsApp'tan Yazın (0541 844 44 03)</span>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4 pt-4 border-t border-wood-200/80 max-w-lg">
+                    <div>
+                        <span class="block text-xl sm:text-2xl font-extrabold text-anthracite">8+</span>
+                        <span class="text-xs sm:text-sm text-gray-600">Farklı Ölçü &amp; Model</span>
+                    </div>
+                    <div>
+                        <span class="block text-xl sm:text-2xl font-extrabold text-anthracite">Hızlı</span>
+                        <span class="text-xs sm:text-sm text-gray-600">WhatsApp Destek</span>
+                    </div>
+                    <div>
+                        <span class="block text-xl sm:text-2xl font-extrabold text-anthracite">Direkt</span>
+                        <span class="text-xs sm:text-sm text-gray-600">İletişim &amp; Sipariş</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5">
+                <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-white">
+                    <img 
+                        src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=80" 
+                        alt="Modern Mutfak Dolabı ve Kahve Köşesi Görünümü" 
+                        class="w-full h-72 sm:h-96 object-cover"
+                        onerror="applySvgFallback(this, 'kahve-120', 'KAHVE KÖŞESİ &amp; MUTFAK DOLABI')"
+                    >
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-5 text-white">
+                        <span class="inline-block bg-wood-500 text-white text-xs font-bold px-2.5 py-1 rounded-md mb-1.5">Öne Çıkan Seri</span>
+                        <p class="font-bold text-base sm:text-lg">Kahve Köşeleri &amp; Modüler Mutfak Dolapları</p>
+                        <p class="text-xs text-gray-200">Detay ve fiyat bilgisi için 0541 844 44 03</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ürün Kataloğu Bölümü -->
+    <main id="urunler" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+                <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-wood-600">Ürün Kataloğu</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-anthracite mt-1">Boyut ve Modele Göre Seçenekler</h2>
+            </div>
+            <p class="text-sm text-gray-600 max-w-md">
+                Aradığınız genişliği veya dolap tipini seçin. Her karttaki butonla seçili ürün ve ölçü bilgisini doğrudan WhatsApp mesajına aktarabilirsiniz.
+            </p>
+        </div>
+
+        <!-- Boyutlara Göre Filtre Sekmeleri -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-10" role="tablist" aria-label="Ürün boyut ve kategori filtreleri">
+            <button type="button" onclick="filterProducts('all')" data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-semibold text-gray-700 hover:border-anthracite transition cursor-pointer">
+                Tümü (<span id="count-all">0</span>)
+            </button>
+            <button type="button" onclick="filterProducts('kahve')" data-filter="kahve" class="filter-btn px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-semibold text-gray-700 hover:border-anthracite transition cursor-pointer">
+                Kahve Köşeleri
+            </button>
+            <button type="button" onclick="filterProducts('105')" data-filter="105" class="filter-btn px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-semibold text-gray-700 hover:border-anthracite transition cursor-pointer">
+                105 cm
+            </button>
+            <button type="button" onclick="filterProducts('125')" data-filter="125" class="filter-btn px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-semibold text-gray-700 hover:border-anthracite transition cursor-pointer">
+                125 cm
+            </button>
+            <button type="button" onclick="filterProducts('155')" data-filter="155" class="filter-btn px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-semibold text-gray-700 hover:border-anthracite transition cursor-pointer">
+                155 cm
+            </button>
+            <button type="button" onclick="filterProducts('175')" data-filter="175" class="filter-btn px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-semibold text-gray-700 hover:border-anthracite transition cursor-pointer">
+                175 cm
+            </button>
+            <button type="button" onclick="filterProducts('205')" data-filter="205" class="filter-btn px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-semibold text-gray-700 hover:border-anthracite transition cursor-pointer">
+                205 cm
+            </button>
+            <button type="button" onclick="filterProducts('235-membran')" data-filter="235-membran" class="filter-btn px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-semibold text-gray-700 hover:border-anthracite transition cursor-pointer">
+                235 cm Membran
+            </button>
+            <button type="button" onclick="filterProducts('265')" data-filter="265" class="filter-btn px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-semibold text-gray-700 hover:border-anthracite transition cursor-pointer">
+                265 cm
+            </button>
+            <button type="button" onclick="filterProducts('285')" data-filter="285" class="filter-btn px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-semibold text-gray-700 hover:border-anthracite transition cursor-pointer">
+                285 cm
+            </button>
+            <button type="button" onclick="filterProducts('305')" data-filter="305" class="filter-btn px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-semibold text-gray-700 hover:border-anthracite transition cursor-pointer">
+                305 cm
+            </button>
+            <button type="button" onclick="filterProducts('ek-dolap')" data-filter="ek-dolap" class="filter-btn px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-semibold text-gray-700 hover:border-anthracite transition cursor-pointer">
+                Ek Dolaplar
+            </button>
+        </div>
+
+        <!-- Ürün Kartları Grid -->
+        <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+
+            <!-- 1. 80 cm Kahve Köşesi -->
+            <article class="product-card bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100 flex flex-col" data-categories="all kahve">
+                <div class="relative h-60 sm:h-64 overflow-hidden bg-wood-50">
+                    <img 
+                        src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80" 
+                        alt="80 cm Kahve Köşesi" 
+                        class="w-full h-full object-cover"
+                        onerror="applySvgFallback(this, 'kahve-80', '80 CM KAHVE KÖŞESİ')"
+                    >
+                    <span class="absolute top-3.5 left-3.5 bg-anthracite/90 text-white text-xs font-bold px-3 py-1.5 rounded-full">
+                        Kahve Köşesi
+                    </span>
+                    <span class="absolute top-3.5 right-3.5 bg-wood-100 text-wood-800 text-xs font-bold px-3 py-1.5 rounded-full">
+                        80 cm
+                    </span>
+                    <span class="absolute bottom-3.5 right-3.5 bg-white/95 text-black font-extrabold text-sm sm:text-base px-3.5 py-1.5 rounded-xl shadow">
+                        7.500 TL
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <h3 class="text-lg sm:text-xl font-bold text-anthracite mb-2">80 cm Kahve Köşesi</h3>
+                    <p class="text-sm text-black font-bold leading-relaxed mb-4">
+                        Kompakt alanlar için ideal, üst camlı vitrin dolapları, ahşap görünümlü tezgah yüzeyi ve alt dolap bölmelerine sahip şık kahve köşesi. <strong class="font-extrabold text-black">Depo teslim fiyatı: 7.500 TL.</strong>
+                    </p>
+                    <div class="mt-auto pt-4 border-t border-gray-100 flex items-center gap-2.5">
+                        <a href="https://wa.me/905418444403?text=Merhaba%2C%2080%20cm%20Kahve%20K%C3%B6%C5%9Fesi%20(7.500%20TL)%20i%C3%A7in%20sipari%C5%9F%20ve%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappDark text-white text-sm font-semibold py-3 px-4 rounded-xl transition">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>WhatsApp Sipariş</span>
+                        </a>
+                        <a href="tel:05418444403" class="inline-flex items-center justify-center gap-1.5 bg-gray-100 hover:bg-anthracite hover:text-white text-anthracite text-sm font-semibold py-3 px-3.5 rounded-xl transition" aria-label="Hemen Ara">
+                            <i class="fa-solid fa-phone"></i>
+                            <span class="hidden sm:inline">Ara</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 2. 120 cm Kahve Köşesi -->
+            <article class="product-card bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100 flex flex-col" data-categories="all kahve">
+                <div class="relative h-60 sm:h-64 overflow-hidden bg-wood-50">
+                    <img 
+                        src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=900&q=80" 
+                        alt="120 cm Kahve Köşesi" 
+                        class="w-full h-full object-cover"
+                        onerror="applySvgFallback(this, 'kahve-120', '120 CM KAHVE KÖŞESİ')"
+                    >
+                    <span class="absolute top-3.5 left-3.5 bg-anthracite/90 text-white text-xs font-bold px-3 py-1.5 rounded-full">
+                        Kahve Köşesi
+                    </span>
+                    <span class="absolute top-3.5 right-3.5 bg-wood-100 text-wood-800 text-xs font-bold px-3 py-1.5 rounded-full">
+                        120 cm
+                    </span>
+                    <span class="absolute bottom-3.5 right-3.5 bg-white/95 text-black font-extrabold text-sm sm:text-base px-3.5 py-1.5 rounded-xl shadow">
+                        9.500 TL
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <h3 class="text-lg sm:text-xl font-bold text-anthracite mb-2">120 cm Kahve Köşesi</h3>
+                    <p class="text-sm text-black font-bold leading-relaxed mb-4">
+                        Kahve makinesi, kupa ve kavanozlar için geniş tezgah alanı, siyah çerçeveli üst dolaplar ve çekmeceli alt modül sunan kahve köşesi. <strong class="font-extrabold text-black">Depo teslim fiyatı: 9.500 TL.</strong>
+                    </p>
+                    <div class="mt-auto pt-4 border-t border-gray-100 flex items-center gap-2.5">
+                        <a href="https://wa.me/905418444403?text=Merhaba%2C%20120%20cm%20Kahve%20K%C3%B6%C5%9Fesi%20(9.500%20TL)%20i%C3%A7in%20sipari%C5%9F%20ve%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappDark text-white text-sm font-semibold py-3 px-4 rounded-xl transition">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>WhatsApp Sipariş</span>
+                        </a>
+                        <a href="tel:05418444403" class="inline-flex items-center justify-center gap-1.5 bg-gray-100 hover:bg-anthracite hover:text-white text-anthracite text-sm font-semibold py-3 px-3.5 rounded-xl transition" aria-label="Hemen Ara">
+                            <i class="fa-solid fa-phone"></i>
+                            <span class="hidden sm:inline">Ara</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 3. 160 cm Kahve Köşesi -->
+            <article class="product-card bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100 flex flex-col" data-categories="all kahve">
+                <div class="relative h-60 sm:h-64 overflow-hidden bg-wood-50">
+                    <img 
+                        src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=900&q=80" 
+                        alt="160 cm Kahve Köşesi" 
+                        class="w-full h-full object-cover"
+                        onerror="applySvgFallback(this, 'kahve-160', '160 CM KAHVE KÖŞESİ')"
+                    >
+                    <span class="absolute top-3.5 left-3.5 bg-anthracite/90 text-white text-xs font-bold px-3 py-1.5 rounded-full">
+                        Kahve Köşesi
+                    </span>
+                    <span class="absolute top-3.5 right-3.5 bg-wood-100 text-wood-800 text-xs font-bold px-3 py-1.5 rounded-full">
+                        160 cm
+                    </span>
+                    <span class="absolute bottom-3.5 right-3.5 bg-white/95 text-black font-extrabold text-sm sm:text-base px-3.5 py-1.5 rounded-xl shadow">
+                        11.500 TL
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <h3 class="text-lg sm:text-xl font-bold text-anthracite mb-2">160 cm Kahve Köşesi</h3>
+                    <p class="text-sm text-black font-bold leading-relaxed mb-4">
+                        Geniş vitrin dolapları, bol depolama hacmi ve ahşap tezgah dokusuyla mutfak veya salon köşelerine sıcak bir görünüm kazandıran model. <strong class="font-extrabold text-black">Depo teslim fiyatı: 11.500 TL.</strong>
+                    </p>
+                    <div class="mt-auto pt-4 border-t border-gray-100 flex items-center gap-2.5">
+                        <a href="https://wa.me/905418444403?text=Merhaba%2C%20160%20cm%20Kahve%20K%C3%B6%C5%9Fesi%20(11.500%20TL)%20i%C3%A7in%20sipari%C5%9F%20ve%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappDark text-white text-sm font-semibold py-3 px-4 rounded-xl transition">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>WhatsApp Sipariş</span>
+                        </a>
+                        <a href="tel:05418444403" class="inline-flex items-center justify-center gap-1.5 bg-gray-100 hover:bg-anthracite hover:text-white text-anthracite text-sm font-semibold py-3 px-3.5 rounded-xl transition" aria-label="Hemen Ara">
+                            <i class="fa-solid fa-phone"></i>
+                            <span class="hidden sm:inline">Ara</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 4. 120 cm Tek Kiler Dolaplı Kahve Köşesi -->
+            <article class="product-card bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100 flex flex-col" data-categories="all kahve">
+                <div class="relative h-60 sm:h-64 overflow-hidden bg-wood-50">
+                    <img 
+                        src="https://images.unsplash.com/photo-1556909172-54557c7e4fb7?auto=format&fit=crop&w=900&q=80" 
+                        alt="120 cm Tek Kiler Dolaplı Kahve Köşesi" 
+                        class="w-full h-full object-cover"
+                        onerror="applySvgFallback(this, 'kahve-dikme', '120 CM TEK KİLER KAHVE KÖŞESİ')"
+                    >
+                    <span class="absolute top-3.5 left-3.5 bg-anthracite/90 text-white text-xs font-bold px-3 py-1.5 rounded-full">
+                        Kahve Köşesi
+                    </span>
+                    <span class="absolute top-3.5 right-3.5 bg-wood-100 text-wood-800 text-xs font-bold px-3 py-1.5 rounded-full">
+                        120 cm Tek Kiler Dolaplı
+                    </span>
+                    <span class="absolute bottom-3.5 right-3.5 bg-white/95 text-black font-extrabold text-sm sm:text-base px-3.5 py-1.5 rounded-xl shadow">
+                        11.500 TL
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <h3 class="text-lg sm:text-xl font-bold text-anthracite mb-2">120 cm Tek Kiler Dolaplı Kahve Köşesi</h3>
+                    <p class="text-sm text-black font-bold leading-relaxed mb-4">
+                        Kuru gıda, kahve stoğu ve servis gereçleri için tek kiler dolaplı yapısı ve düzenli tezgah alanı sunan özel kahve köşesi tasarımı. <strong class="font-extrabold text-black">Depo teslim fiyatı: 11.500 TL.</strong>
+                    </p>
+                    <div class="mt-auto pt-4 border-t border-gray-100 flex items-center gap-2.5">
+                        <a href="https://wa.me/905418444403?text=Merhaba%2C%20120%20cm%20Tek%20Kiler%20Dolapl%C4%B1%20Kahve%20K%C3%B6%C5%9Fesi%20(11.500%20TL)%20i%C3%A7in%20sipari%C5%9F%20ve%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappDark text-white text-sm font-semibold py-3 px-4 rounded-xl transition">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>WhatsApp Sipariş</span>
+                        </a>
+                        <a href="tel:05418444403" class="inline-flex items-center justify-center gap-1.5 bg-gray-100 hover:bg-anthracite hover:text-white text-anthracite text-sm font-semibold py-3 px-3.5 rounded-xl transition" aria-label="Hemen Ara">
+                            <i class="fa-solid fa-phone"></i>
+                            <span class="hidden sm:inline">Ara</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 5. 160 cm 2 Kiler Dolaplı Kahve Köşesi -->
+            <article class="product-card bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100 flex flex-col" data-categories="all kahve">
+                <div class="relative h-60 sm:h-64 overflow-hidden bg-wood-50">
+                    <img 
+                        src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=900&q=80" 
+                        alt="160 cm 2 Kiler Dolaplı Kahve Köşesi" 
+                        class="w-full h-full object-cover"
+                        onerror="applySvgFallback(this, 'kahve-160-2kiler', '160 CM 2 KİLER KAHVE KÖŞESİ')"
+                    >
+                    <span class="absolute top-3.5 left-3.5 bg-anthracite/90 text-white text-xs font-bold px-3 py-1.5 rounded-full">
+                        Kahve Köşesi
+                    </span>
+                    <span class="absolute top-3.5 right-3.5 bg-wood-100 text-wood-800 text-xs font-bold px-3 py-1.5 rounded-full">
+                        160 cm 2 Kiler Dolaplı
+                    </span>
+                    <span class="absolute bottom-3.5 right-3.5 bg-white/95 text-black font-extrabold text-sm sm:text-base px-3.5 py-1.5 rounded-xl shadow">
+                        15.000 TL
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <h3 class="text-lg sm:text-xl font-bold text-anthracite mb-2">160 cm 2 Kiler Dolaplı Kahve Köşesi</h3>
+                    <p class="text-sm text-black font-bold leading-relaxed mb-4">
+                        İki kiler dolaplı geniş saklama kapasitesi ve kahve makinesi/aksesuar yerleşimine uygun ergonomik yapısıyla öne çıkan 160 cm kahve köşesi. <strong class="font-extrabold text-black">Depo teslim fiyatı: 15.000 TL.</strong>
+                    </p>
+                    <div class="mt-auto pt-4 border-t border-gray-100 flex items-center gap-2.5">
+                        <a href="https://wa.me/905418444403?text=Merhaba%2C%20160%20cm%202%20Kiler%20Dolapl%C4%B1%20Kahve%20K%C3%B6%C5%9Fesi%20(15.000%20TL)%20i%C3%A7in%20sipari%C5%9F%20bilgisi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappDark text-white text-sm font-semibold py-3 px-4 rounded-xl transition">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>WhatsApp Sipariş</span>
+                        </a>
+                        <a href="tel:05418444403" class="inline-flex items-center justify-center gap-1.5 bg-gray-100 hover:bg-anthracite hover:text-white text-anthracite text-sm font-semibold py-3 px-3.5 rounded-xl transition" aria-label="Hemen Ara">
+                            <i class="fa-solid fa-phone"></i>
+                            <span class="hidden sm:inline">Ara</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 7. 105 cm Mutfak Dolabı -->
+            <article class="product-card bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100 flex flex-col" data-categories="all 105">
+                <div class="relative h-60 sm:h-64 overflow-hidden bg-wood-50">
+                    <img 
+                        src="https://images.unsplash.com/photo-1556910110-a5a63dfd151c?auto=format&fit=crop&w=900&q=80" 
+                        alt="105 cm Mutfak Dolabı" 
+                        class="w-full h-full object-cover"
+                        onerror="applySvgFallback(this, 'mutfak-105', '105 CM MUTFAK DOLABI')"
+                    >
+                    <span class="absolute top-3.5 left-3.5 bg-anthracite/90 text-white text-xs font-bold px-3 py-1.5 rounded-full">
+                        Mutfak Dolabı
+                    </span>
+                    <span class="absolute top-3.5 right-3.5 bg-wood-100 text-wood-800 text-xs font-bold px-3 py-1.5 rounded-full">
+                        105 cm • MDF
+                    </span>
+                    <span class="absolute bottom-3.5 right-3.5 bg-white/95 text-black font-extrabold text-sm sm:text-base px-3.5 py-1.5 rounded-xl shadow">
+                        10.000 TL
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <h3 class="text-lg sm:text-xl font-bold text-anthracite mb-2">105 cm Mutfak Dolabı</h3>
+                    <p class="text-sm text-black font-bold leading-relaxed mb-4">
+                        Küçük mutfaklar, yazlıklar veya ek alanlar için pratik evyeli alt dolap ve üst dolap kombinasyonu. <strong class="font-extrabold text-black">Depo teslim MDF: 10.000 TL.</strong>
+                    </p>
+                    <div class="mt-auto pt-4 border-t border-gray-100 flex items-center gap-2.5">
+                        <a href="https://wa.me/905418444403?text=Merhaba%2C%20105%20cm%20Mutfak%20Dolab%C4%B1%20(MDF%2010.000%20TL)%20i%C3%A7in%20sipari%C5%9F%20bilgisi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappDark text-white text-sm font-semibold py-3 px-4 rounded-xl transition">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>WhatsApp Sipariş</span>
+                        </a>
+                        <a href="tel:05418444403" class="inline-flex items-center justify-center gap-1.5 bg-gray-100 hover:bg-anthracite hover:text-white text-anthracite text-sm font-semibold py-3 px-3.5 rounded-xl transition" aria-label="Hemen Ara">
+                            <i class="fa-solid fa-phone"></i>
+                            <span class="hidden sm:inline">Ara</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 8. 125 cm Mutfak Dolabı -->
+            <article class="product-card bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100 flex flex-col" data-categories="all 125">
+                <div class="relative h-60 sm:h-64 overflow-hidden bg-wood-50">
+                    <img 
+                        src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" 
+                        alt="125 cm Mutfak Dolabı" 
+                        class="w-full h-full object-cover"
+                        onerror="applySvgFallback(this, 'mutfak-125', '125 CM MUTFAK DOLABI')"
+                    >
+                    <span class="absolute top-3.5 left-3.5 bg-anthracite/90 text-white text-xs font-bold px-3 py-1.5 rounded-full">
+                        Mutfak Dolabı
+                    </span>
+                    <span class="absolute top-3.5 right-3.5 bg-wood-100 text-wood-800 text-xs font-bold px-3 py-1.5 rounded-full">
+                        125 cm • MDF
+                    </span>
+                    <span class="absolute bottom-3.5 right-3.5 bg-white/95 text-black font-extrabold text-sm sm:text-base px-3.5 py-1.5 rounded-xl shadow">
+                        16.000 TL
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <h3 class="text-lg sm:text-xl font-bold text-anthracite mb-2">125 cm Mutfak Dolabı</h3>
+                    <p class="text-sm text-black font-bold leading-relaxed mb-4">
+                        Ocak ve evye yerleşimine uygun alt çekmece/kapak düzeni ve üç kapaklı üst modülü ile düzenli mutfak yerleşimi sağlar. <strong class="font-extrabold text-black">Depo teslim MDF: 16.000 TL.</strong>
+                    </p>
+                    <div class="mt-auto pt-4 border-t border-gray-100 flex items-center gap-2.5">
+                        <a href="https://wa.me/905418444403?text=Merhaba%2C%20125%20cm%20Mutfak%20Dolab%C4%B1%20(MDF%2016.000%20TL)%20i%C3%A7in%20sipari%C5%9F%20bilgisi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappDark text-white text-sm font-semibold py-3 px-4 rounded-xl transition">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>WhatsApp Sipariş</span>
+                        </a>
+                        <a href="tel:05418444403" class="inline-flex items-center justify-center gap-1.5 bg-gray-100 hover:bg-anthracite hover:text-white text-anthracite text-sm font-semibold py-3 px-3.5 rounded-xl transition" aria-label="Hemen Ara">
+                            <i class="fa-solid fa-phone"></i>
+                            <span class="hidden sm:inline">Ara</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 9. 155 cm Mutfak Dolabı -->
+            <article class="product-card bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100 flex flex-col" data-categories="all 155">
+                <div class="relative h-60 sm:h-64 overflow-hidden bg-wood-50">
+                    <img 
+                        src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80" 
+                        alt="155 cm Mutfak Dolabı" 
+                        class="w-full h-full object-cover"
+                        onerror="applySvgFallback(this, 'mutfak-155', '155 CM MUTFAK DOLABI')"
+                    >
+                    <span class="absolute top-3.5 left-3.5 bg-anthracite/90 text-white text-xs font-bold px-3 py-1.5 rounded-full">
+                        Mutfak Dolabı
+                    </span>
+                    <span class="absolute top-3.5 right-3.5 bg-wood-100 text-wood-800 text-xs font-bold px-3 py-1.5 rounded-full">
+                        155 cm • MDF
+                    </span>
+                    <span class="absolute bottom-3.5 right-3.5 bg-white/95 text-black font-extrabold text-sm sm:text-base px-3.5 py-1.5 rounded-xl shadow">
+                        18.000 TL
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <h3 class="text-lg sm:text-xl font-bold text-anthracite mb-2">155 cm Mutfak Dolabı</h3>
+                    <p class="text-sm text-black font-bold leading-relaxed mb-4">
+                        Orta boy mutfaklar için dengeli tezgah genişliği ve kullanışlı alt-üst dolap bölmeleri sunan MDF mutfak dolabı. <strong class="font-extrabold text-black">Depo teslim MDF: 18.000 TL.</strong>
+                    </p>
+                    <div class="mt-auto pt-4 border-t border-gray-100 flex items-center gap-2.5">
+                        <a href="https://wa.me/905418444403?text=Merhaba%2C%20155%20cm%20Mutfak%20Dolab%C4%B1%20(MDF%2018.000%20TL)%20i%C3%A7in%20sipari%C5%9F%20bilgisi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappDark text-white text-sm font-semibold py-3 px-4 rounded-xl transition">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>WhatsApp Sipariş</span>
+                        </a>
+                        <a href="tel:05418444403" class="inline-flex items-center justify-center gap-1.5 bg-gray-100 hover:bg-anthracite hover:text-white text-anthracite text-sm font-semibold py-3 px-3.5 rounded-xl transition" aria-label="Hemen Ara">
+                            <i class="fa-solid fa-phone"></i>
+                            <span class="hidden sm:inline">Ara</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 10. 175 cm Mutfak Dolabı -->
+            <article class="product-card bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100 flex flex-col" data-categories="all 175">
+                <div class="relative h-60 sm:h-64 overflow-hidden bg-wood-50">
+                    <img 
+                        src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" 
+                        alt="175 cm Mutfak Dolabı" 
+                        class="w-full h-full object-cover"
+                        onerror="applySvgFallback(this, 'mutfak-175', '175 CM MUTFAK DOLABI')"
+                    >
+                    <span class="absolute top-3.5 left-3.5 bg-anthracite/90 text-white text-xs font-bold px-3 py-1.5 rounded-full">
+                        Mutfak Dolabı
+                    </span>
+                    <span class="absolute top-3.5 right-3.5 bg-wood-100 text-wood-800 text-xs font-bold px-3 py-1.5 rounded-full">
+                        175 cm • MDF
+                    </span>
+                    <span class="absolute bottom-3.5 right-3.5 bg-white/95 text-black font-extrabold text-sm sm:text-base px-3.5 py-1.5 rounded-xl shadow">
+                        20.000 TL
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <h3 class="text-lg sm:text-xl font-bold text-anthracite mb-2">175 cm Mutfak Dolabı</h3>
+                    <p class="text-sm text-black font-bold leading-relaxed mb-4">
+                        Dört kapaklı üst dolap, çekmeceli yan modül ve geniş tezgah çalışma alanıyla günlük kullanımda yüksek konfor sunar. <strong class="font-extrabold text-black">Depo teslim MDF: 20.000 TL.</strong>
+                    </p>
+                    <div class="mt-auto pt-4 border-t border-gray-100 flex items-center gap-2.5">
+                        <a href="https://wa.me/905418444403?text=Merhaba%2C%20175%20cm%20Mutfak%20Dolab%C4%B1%20(MDF%2020.000%20TL)%20i%C3%A7in%20sipari%C5%9F%20bilgisi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappDark text-white text-sm font-semibold py-3 px-4 rounded-xl transition">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>WhatsApp Sipariş</span>
+                        </a>
+                        <a href="tel:05418444403" class="inline-flex items-center justify-center gap-1.5 bg-gray-100 hover:bg-anthracite hover:text-white text-anthracite text-sm font-semibold py-3 px-3.5 rounded-xl transition" aria-label="Hemen Ara">
+                            <i class="fa-solid fa-phone"></i>
+                            <span class="hidden sm:inline">Ara</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 11. 205 cm Mutfak Dolabı -->
+            <article class="product-card bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100 flex flex-col" data-categories="all 205">
+                <div class="relative h-60 sm:h-64 overflow-hidden bg-wood-50">
+                    <img 
+                        src="https://images.unsplash.com/photo-1556909190-b614159b9b74?auto=format&fit=crop&w=900&q=80" 
+                        alt="205 cm Mutfak Dolabı" 
+                        class="w-full h-full object-cover"
+                        onerror="applySvgFallback(this, 'mutfak-205', '205 CM MUTFAK DOLABI')"
+                    >
+                    <span class="absolute top-3.5 left-3.5 bg-anthracite/90 text-white text-xs font-bold px-3 py-1.5 rounded-full">
+                        Mutfak Dolabı
+                    </span>
+                    <span class="absolute top-3.5 right-3.5 bg-wood-100 text-wood-800 text-xs font-bold px-3 py-1.5 rounded-full">
+                        205 cm • MDF / Hgls / Mbr
+                    </span>
+                    <span class="absolute bottom-3.5 right-3.5 bg-white/95 text-black font-extrabold text-xs sm:text-sm px-3 py-1.5 rounded-xl shadow">
+                        MDF 22.000 • Hgls 24.500 • Mbr 25.500 TL
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <h3 class="text-lg sm:text-xl font-bold text-anthracite mb-2">205 cm Mutfak Dolabı</h3>
+                    <p class="text-sm text-black font-bold leading-relaxed mb-4">
+                        Geniş hazırlık tezgahı, çekmeceli modül ve çoklu kapak düzeniyle aile mutfakları için ideal 205 cm takım. <strong class="font-extrabold text-black">Depo teslim MDF: 22.000 TL • High Gloss: 24.500 TL • Membran: 25.500 TL.</strong>
+                    </p>
+                    <div class="mt-auto pt-4 border-t border-gray-100 flex items-center gap-2.5">
+                        <a href="https://wa.me/905418444403?text=Merhaba%2C%20205%20cm%20Mutfak%20Dolab%C4%B1%20(MDF%2022.000%20TL%20%2F%20Hgls%2024.500%20TL%20%2F%20Membran%2025.500%20TL)%20i%C3%A7in%20sipari%C5%9F%20bilgisi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappDark text-white text-sm font-semibold py-3 px-4 rounded-xl transition">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>WhatsApp Sipariş</span>
+                        </a>
+                        <a href="tel:05418444403" class="inline-flex items-center justify-center gap-1.5 bg-gray-100 hover:bg-anthracite hover:text-white text-anthracite text-sm font-semibold py-3 px-3.5 rounded-xl transition" aria-label="Hemen Ara">
+                            <i class="fa-solid fa-phone"></i>
+                            <span class="hidden sm:inline">Ara</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 12. 235 cm Membran Mutfak Dolabı -->
+            <article class="product-card bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100 flex flex-col" data-categories="all 235-membran">
+                <div class="relative h-60 sm:h-64 overflow-hidden bg-wood-50">
+                    <img 
+                        src="https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?auto=format&fit=crop&w=900&q=80" 
+                        alt="235 cm Membran Mutfak Dolabı" 
+                        class="w-full h-full object-cover"
+                        onerror="applySvgFallback(this, 'mutfak-235-membran', '235 CM MEMBRAN DOLAP')"
+                    >
+                    <span class="absolute top-3.5 left-3.5 bg-anthracite/90 text-white text-xs font-bold px-3 py-1.5 rounded-full">
+                        235 cm Membran
+                    </span>
+                    <span class="absolute top-3.5 right-3.5 bg-wood-100 text-wood-800 text-xs font-bold px-3 py-1.5 rounded-full">
+                        MDF / Hgls / Membran
+                    </span>
+                    <span class="absolute bottom-3.5 right-3.5 bg-white/95 text-black font-extrabold text-xs sm:text-sm px-3 py-1.5 rounded-xl shadow">
+                        MDF 23.500 • Hgls 27.500 • Mbr 28.500 TL
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <h3 class="text-lg sm:text-xl font-bold text-anthracite mb-2">235 cm Membran Mutfak Dolabı</h3>
+                    <p class="text-sm text-black font-bold leading-relaxed mb-4">
+                        Klasik ve modern çizgileri bir araya getiren çerçeveli/camlı kapak detayı, üç çekmeceli bloğu ve geniş tezgah yüzeyi ile öne çıkan 235 cm model. <strong class="font-extrabold text-black">Depo teslim MDF: 23.500 TL • High Gloss: 27.500 TL • Membran: 28.500 TL.</strong>
+                    </p>
+                    <div class="mt-auto pt-4 border-t border-gray-100 flex items-center gap-2.5">
+                        <a href="https://wa.me/905418444403?text=Merhaba%2C%20235%20cm%20Membran%20Mutfak%20Dolab%C4%B1%20(MDF%2023.500%20TL%20%2F%20Hgls%2027.500%20TL%20%2F%20Membran%2028.500%20TL)%20i%C3%A7in%20sipari%C5%9F%20bilgisi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappDark text-white text-sm font-semibold py-3 px-4 rounded-xl transition">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>WhatsApp Sipariş</span>
+                        </a>
+                        <a href="tel:05418444403" class="inline-flex items-center justify-center gap-1.5 bg-gray-100 hover:bg-anthracite hover:text-white text-anthracite text-sm font-semibold py-3 px-3.5 rounded-xl transition" aria-label="Hemen Ara">
+                            <i class="fa-solid fa-phone"></i>
+                            <span class="hidden sm:inline">Ara</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 13. 265 cm Mutfak Dolabı -->
+            <article class="product-card bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100 flex flex-col" data-categories="all 265">
+                <div class="relative h-60 sm:h-64 overflow-hidden bg-wood-50">
+                    <img 
+                        src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=80" 
+                        alt="265 cm Mutfak Dolabı" 
+                        class="w-full h-full object-cover"
+                        onerror="applySvgFallback(this, 'mutfak-265', '265 CM MUTFAK DOLABI')"
+                    >
+                    <span class="absolute top-3.5 left-3.5 bg-anthracite/90 text-white text-xs font-bold px-3 py-1.5 rounded-full">
+                        Mutfak Dolabı
+                    </span>
+                    <span class="absolute top-3.5 right-3.5 bg-wood-100 text-wood-800 text-xs font-bold px-3 py-1.5 rounded-full">
+                        265 cm • MDF / Hgls / Mbr
+                    </span>
+                    <span class="absolute bottom-3.5 right-3.5 bg-white/95 text-black font-extrabold text-xs sm:text-sm px-3 py-1.5 rounded-xl shadow">
+                        MDF 25.000 • Hgls 30.000 • Mbr 31.000 TL
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <h3 class="text-lg sm:text-xl font-bold text-anthracite mb-2">265 cm Mutfak Dolabı</h3>
+                    <p class="text-sm text-black font-bold leading-relaxed mb-4">
+                        Geniş mutfak duvarları için yüksek depolama kapasitesi ve ferah tezgah boyu sunan 265 cm seri. <strong class="font-extrabold text-black">Depo teslim MDF: 25.000 TL • High Gloss: 30.000 TL • Membran: 31.000 TL.</strong>
+                    </p>
+                    <div class="mt-auto pt-4 border-t border-gray-100 flex items-center gap-2.5">
+                        <a href="https://wa.me/905418444403?text=Merhaba%2C%20265%20cm%20Mutfak%20Dolab%C4%B1%20(MDF%2025.000%20TL%20%2F%20Hgls%2030.000%20TL%20%2F%20Membran%2031.000%20TL)%20i%C3%A7in%20sipari%C5%9F%20bilgisi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappDark text-white text-sm font-semibold py-3 px-4 rounded-xl transition">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>WhatsApp Sipariş</span>
+                        </a>
+                        <a href="tel:05418444403" class="inline-flex items-center justify-center gap-1.5 bg-gray-100 hover:bg-anthracite hover:text-white text-anthracite text-sm font-semibold py-3 px-3.5 rounded-xl transition" aria-label="Hemen Ara">
+                            <i class="fa-solid fa-phone"></i>
+                            <span class="hidden sm:inline">Ara</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 14. 285 cm Mutfak Dolabı -->
+            <article class="product-card bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100 flex flex-col" data-categories="all 285">
+                <div class="relative h-60 sm:h-64 overflow-hidden bg-wood-50">
+                    <img 
+                        src="https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?auto=format&fit=crop&w=900&q=80" 
+                        alt="285 cm Mutfak Dolabı" 
+                        class="w-full h-full object-cover"
+                        onerror="applySvgFallback(this, 'mutfak-285', '285 CM MUTFAK DOLABI')"
+                    >
+                    <span class="absolute top-3.5 left-3.5 bg-anthracite/90 text-white text-xs font-bold px-3 py-1.5 rounded-full">
+                        Mutfak Dolabı
+                    </span>
+                    <span class="absolute top-3.5 right-3.5 bg-wood-100 text-wood-800 text-xs font-bold px-3 py-1.5 rounded-full">
+                        285 cm • MDF / Hgls / Mbr
+                    </span>
+                    <span class="absolute bottom-3.5 right-3.5 bg-white/95 text-black font-extrabold text-xs sm:text-sm px-3 py-1.5 rounded-xl shadow">
+                        MDF 26.000 • Hgls 31.000 • Mbr 33.000 TL
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <h3 class="text-lg sm:text-xl font-bold text-anthracite mb-2">285 cm Mutfak Dolabı</h3>
+                    <p class="text-sm text-black font-bold leading-relaxed mb-4">
+                        Geniş mutfak alanları için kapsamlı üst-alt dolap hacmi ve üç farklı kapak yüzeyi seçeneği sunan 285 cm model. <strong class="font-extrabold text-black">Depo teslim MDF: 26.000 TL • High Gloss: 31.000 TL • Membran: 33.000 TL.</strong>
+                    </p>
+                    <div class="mt-auto pt-4 border-t border-gray-100 flex items-center gap-2.5">
+                        <a href="https://wa.me/905418444403?text=Merhaba%2C%20285%20cm%20Mutfak%20Dolab%C4%B1%20(MDF%2026.000%20TL%20%2F%20Hgls%2031.000%20TL%20%2F%20Membran%2033.000%20TL)%20i%C3%A7in%20sipari%C5%9F%20bilgisi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappDark text-white text-sm font-semibold py-3 px-4 rounded-xl transition">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>WhatsApp Sipariş</span>
+                        </a>
+                        <a href="tel:05418444403" class="inline-flex items-center justify-center gap-1.5 bg-gray-100 hover:bg-anthracite hover:text-white text-anthracite text-sm font-semibold py-3 px-3.5 rounded-xl transition" aria-label="Hemen Ara">
+                            <i class="fa-solid fa-phone"></i>
+                            <span class="hidden sm:inline">Ara</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 15. 305 cm Mutfak Dolabı -->
+            <article class="product-card bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100 flex flex-col" data-categories="all 305">
+                <div class="relative h-60 sm:h-64 overflow-hidden bg-wood-50">
+                    <img 
+                        src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80" 
+                        alt="305 cm Mutfak Dolabı" 
+                        class="w-full h-full object-cover"
+                        onerror="applySvgFallback(this, 'mutfak-305', '305 CM MUTFAK DOLABI')"
+                    >
+                    <span class="absolute top-3.5 left-3.5 bg-anthracite/90 text-white text-xs font-bold px-3 py-1.5 rounded-full">
+                        Mutfak Dolabı
+                    </span>
+                    <span class="absolute top-3.5 right-3.5 bg-wood-100 text-wood-800 text-xs font-bold px-3 py-1.5 rounded-full">
+                        305 cm • MDF / Hgls / Mbr
+                    </span>
+                    <span class="absolute bottom-3.5 right-3.5 bg-white/95 text-black font-extrabold text-xs sm:text-sm px-3 py-1.5 rounded-xl shadow">
+                        MDF 26.500 • Hgls 32.000 • Mbr 33.000 TL
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <h3 class="text-lg sm:text-xl font-bold text-anthracite mb-2">305 cm Mutfak Dolabı</h3>
+                    <p class="text-sm text-black font-bold leading-relaxed mb-4">
+                        Tam boy geniş mutfak duvarları için maksimum saklama alanı ve tezgah boyu sunan 305 cm seri. <strong class="font-extrabold text-black">Depo teslim MDF: 26.500 TL • High Gloss: 32.000 TL • Membran: 33.000 TL.</strong>
+                    </p>
+                    <div class="mt-auto pt-4 border-t border-gray-100 flex items-center gap-2.5">
+                        <a href="https://wa.me/905418444403?text=Merhaba%2C%20305%20cm%20Mutfak%20Dolab%C4%B1%20(MDF%2026.500%20TL%20%2F%20Hgls%2032.000%20TL%20%2F%20Membran%2033.000%20TL)%20i%C3%A7in%20sipari%C5%9F%20bilgisi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappDark text-white text-sm font-semibold py-3 px-4 rounded-xl transition">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>WhatsApp Sipariş</span>
+                        </a>
+                        <a href="tel:05418444403" class="inline-flex items-center justify-center gap-1.5 bg-gray-100 hover:bg-anthracite hover:text-white text-anthracite text-sm font-semibold py-3 px-3.5 rounded-xl transition" aria-label="Hemen Ara">
+                            <i class="fa-solid fa-phone"></i>
+                            <span class="hidden sm:inline">Ara</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 16. Buzdolabı Üstü Dolap -->
+            <article class="product-card bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100 flex flex-col" data-categories="all ek-dolap">
+                <div class="relative h-60 sm:h-64 overflow-hidden bg-wood-50">
+                    <img 
+                        src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=80" 
+                        alt="Buzdolabı Üstü Dolap" 
+                        class="w-full h-full object-cover"
+                        onerror="applySvgFallback(this, 'ek-buzdolabi-ustu', 'BUZDOLABI ÜSTÜ DOLAP')"
+                    >
+                    <span class="absolute top-3.5 left-3.5 bg-anthracite/90 text-white text-xs font-bold px-3 py-1.5 rounded-full">
+                        Ek Dolap
+                    </span>
+                    <span class="absolute top-3.5 right-3.5 bg-wood-100 text-wood-800 text-xs font-bold px-3 py-1.5 rounded-full">
+                        Buzdolabı Üstü
+                    </span>
+                    <span class="absolute bottom-3.5 right-3.5 bg-white/95 text-black font-extrabold text-xs sm:text-sm px-3 py-1.5 rounded-xl shadow">
+                        MDF 4.500 • Hgls 5.500 • Mbr 6.000 TL
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <h3 class="text-lg sm:text-xl font-bold text-anthracite mb-2">Buzdolabı Üstü Dolap</h3>
+                    <p class="text-sm text-black font-bold leading-relaxed mb-4">
+                        Buzdolabı üzerindeki atıl alanı değerlendirerek ekstra saklama hacmi sağlayan üst modül. <strong class="font-extrabold text-black">Depo teslim MDF: 4.500 TL • High Gloss: 5.500 TL • Membran: 6.000 TL.</strong>
+                    </p>
+                    <div class="mt-auto pt-4 border-t border-gray-100 flex items-center gap-2.5">
+                        <a href="https://wa.me/905418444403?text=Merhaba%2C%20Buzdolab%C4%B1%20%C3%9Cst%C3%BC%20Dolap%20(MDF%204.500%20TL%20%2F%20Hgls%205.500%20TL%20%2F%20Membran%206.000%20TL)%20i%C3%A7in%20sipari%C5%9F%20bilgisi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappDark text-white text-sm font-semibold py-3 px-4 rounded-xl transition">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>WhatsApp Sipariş</span>
+                        </a>
+                        <a href="tel:05418444403" class="inline-flex items-center justify-center gap-1.5 bg-gray-100 hover:bg-anthracite hover:text-white text-anthracite text-sm font-semibold py-3 px-3.5 rounded-xl transition" aria-label="Hemen Ara">
+                            <i class="fa-solid fa-phone"></i>
+                            <span class="hidden sm:inline">Ara</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 17. Dikme Dolap -->
+            <article class="product-card bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100 flex flex-col" data-categories="all ek-dolap">
+                <div class="relative h-60 sm:h-64 overflow-hidden bg-wood-50">
+                    <img 
+                        src="https://images.unsplash.com/photo-1556909212-d5b604d0c90d?auto=format&fit=crop&w=900&q=80" 
+                        alt="Dikme Dolap" 
+                        class="w-full h-full object-cover"
+                        onerror="applySvgFallback(this, 'ek-dikme', 'DİKME DOLAP')"
+                    >
+                    <span class="absolute top-3.5 left-3.5 bg-anthracite/90 text-white text-xs font-bold px-3 py-1.5 rounded-full">
+                        Ek Dolap
+                    </span>
+                    <span class="absolute top-3.5 right-3.5 bg-wood-100 text-wood-800 text-xs font-bold px-3 py-1.5 rounded-full">
+                        Dikme Modül
+                    </span>
+                    <span class="absolute bottom-3.5 right-3.5 bg-white/95 text-black font-extrabold text-xs sm:text-sm px-3 py-1.5 rounded-xl shadow">
+                        MDF 1.500 • Membran 10.000 TL
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <h3 class="text-lg sm:text-xl font-bold text-anthracite mb-2">Dikme Dolap</h3>
+                    <p class="text-sm text-black font-bold leading-relaxed mb-4">
+                        Mutfak yerleşimine uyum sağlayan dikme dolap seçeneği. <strong class="font-extrabold text-black">Depo teslim MDF: 1.500 TL • Membran: 10.000 TL.</strong>
+                    </p>
+                    <div class="mt-auto pt-4 border-t border-gray-100 flex items-center gap-2.5">
+                        <a href="https://wa.me/905418444403?text=Merhaba%2C%20Dikme%20Dolap%20(MDF%201.500%20TL%20%2F%20Membran%2010.000%20TL)%20i%C3%A7in%20sipari%C5%9F%20bilgisi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappDark text-white text-sm font-semibold py-3 px-4 rounded-xl transition">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>WhatsApp Sipariş</span>
+                        </a>
+                        <a href="tel:05418444403" class="inline-flex items-center justify-center gap-1.5 bg-gray-100 hover:bg-anthracite hover:text-white text-anthracite text-sm font-semibold py-3 px-3.5 rounded-xl transition" aria-label="Hemen Ara">
+                            <i class="fa-solid fa-phone"></i>
+                            <span class="hidden sm:inline">Ara</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 18. Kiler Dolabı -->
+            <article class="product-card bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100 flex flex-col" data-categories="all ek-dolap">
+                <div class="relative h-60 sm:h-64 overflow-hidden bg-wood-50">
+                    <img 
+                        src="https://images.unsplash.com/photo-1565538810643-b5bdb714032a?auto=format&fit=crop&w=900&q=80" 
+                        alt="Kiler Dolabı" 
+                        class="w-full h-full object-cover"
+                        onerror="applySvgFallback(this, 'ek-kiler', 'KİLER DOLABI')"
+                    >
+                    <span class="absolute top-3.5 left-3.5 bg-anthracite/90 text-white text-xs font-bold px-3 py-1.5 rounded-full">
+                        Ek Dolap
+                    </span>
+                    <span class="absolute top-3.5 right-3.5 bg-wood-100 text-wood-800 text-xs font-bold px-3 py-1.5 rounded-full">
+                        Kiler Dolabı
+                    </span>
+                    <span class="absolute bottom-3.5 right-3.5 bg-white/95 text-black font-extrabold text-xs sm:text-sm px-3 py-1.5 rounded-xl shadow">
+                        MDF 8.000 • High Gloss 9.000 TL
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <h3 class="text-lg sm:text-xl font-bold text-anthracite mb-2">Kiler Dolabı</h3>
+                    <p class="text-sm text-black font-bold leading-relaxed mb-4">
+                        Bakliyat, erzak ve mutfak gereçleri için geniş iç hacim sunan kiler dolabı. <strong class="font-extrabold text-black">Depo teslim MDF: 8.000 TL • High Gloss: 9.000 TL.</strong>
+                    </p>
+                    <div class="mt-auto pt-4 border-t border-gray-100 flex items-center gap-2.5">
+                        <a href="https://wa.me/905418444403?text=Merhaba%2C%20Kiler%20Dolab%C4%B1%20(MDF%208.000%20TL%20%2F%20High%20Gloss%209.000%20TL)%20i%C3%A7in%20sipari%C5%9F%20bilgisi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappDark text-white text-sm font-semibold py-3 px-4 rounded-xl transition">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>WhatsApp Sipariş</span>
+                        </a>
+                        <a href="tel:05418444403" class="inline-flex items-center justify-center gap-1.5 bg-gray-100 hover:bg-anthracite hover:text-white text-anthracite text-sm font-semibold py-3 px-3.5 rounded-xl transition" aria-label="Hemen Ara">
+                            <i class="fa-solid fa-phone"></i>
+                            <span class="hidden sm:inline">Ara</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <!-- Fiyat Listesi Tablosu Bölümü -->
+    <section id="fiyat-listesi" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 sm:pb-16">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-wood-200/70">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                <div>
+                    <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-wood-600">Güncel Fiyat Tablosu</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-anthracite mt-1">Mutfak Dolabı ve Ek Dolap Fiyat Listesi</h2>
+                </div>
+                <p class="text-sm text-black font-bold max-w-xl">
+                    305 cm'den 105 cm'ye mutfak dolapları ile Buzdolabı Üstü, Dikme ve Kiler dolaplarının <strong class="font-extrabold text-black">depo teslim MDF</strong>, <strong class="font-extrabold text-black">High Gloss (Hgls)</strong> ve <strong class="font-extrabold text-black">Membran (Mbr)</strong> fiyatları. İstediğiniz fiyata tıklayarak WhatsApp'tan hemen sorabilirsiniz.
+                </p>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-gray-200">
+                <table class="w-full text-left border-collapse min-w-[600px]">
+                    <thead>
+                        <tr class="bg-anthracite text-white text-xs sm:text-sm">
+                            <th class="py-3.5 px-4 font-bold">Ölçü / Model</th>
+                            <th class="py-3.5 px-4 font-bold">MDF</th>
+                            <th class="py-3.5 px-4 font-bold">High Gloss (Hgls)</th>
+                            <th class="py-3.5 px-4 font-bold">Membran (Mbr)</th>
+                            <th class="py-3.5 px-4 font-bold text-right">İncele / Sor</th>
+                        </tr>
+                    </thead>
+                    <tbody id="price-table-body" class="divide-y divide-gray-100 text-sm">
+                        <!-- JavaScript ile doldurulur -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Güven & Avantajlar Bölümü -->
+    <section id="guven" class="bg-white border-y border-gray-200/80 py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-wood-600">Taç Mutfak Güvencesi</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-anthracite mt-1">Neden Bizi Tercih Etmelisiniz?</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-6 rounded-2xl bg-cream border border-wood-200/60">
+                    <div class="w-12 h-12 rounded-xl bg-wood-100 text-wood-700 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-anthracite mb-2">Farklı Ölçü ve Model Çeşitliliği</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        80 cm - 160 cm kahve köşelerinden 105 cm - 305 cm mutfak dolaplarına ve kiler/dikme modüllerine kadar ihtiyacınıza uygun seçenekler.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-cream border border-wood-200/60">
+                    <div class="w-12 h-12 rounded-xl bg-wood-100 text-wood-700 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-anthracite mb-2">Doğrudan ve Hızlı İletişim</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Aklınızdaki tüm soruları, ölçü detaylarını ve teslimat bilgisini <strong>0541 844 44 03</strong> üzerinden hızlıca sorabilirsiniz.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-cream border border-wood-200/60">
+                    <div class="w-12 h-12 rounded-xl bg-wood-100 text-wood-700 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-couch"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-anthracite mb-2">Şık ve Kullanışlı Tasarım</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Hem modern kahve köşeleri hem de fonksiyonel mutfak dolaplarıyla yaşam alanlarınıza düzenli ve estetik bir görünüm kazandırır.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alt Bilgi / İletişim Footer -->
+    <footer class="bg-anthracite text-gray-300 pt-14 pb-24 sm:pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+            <div>
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-xl bg-wood-500 text-white flex items-center justify-center font-extrabold text-lg">
+                        TM
+                    </div>
+                    <div>
+                        <span class="block text-lg font-extrabold text-white">Taç Mutfak</span>
+                        <span class="block text-xs text-wood-200">Kahve Köşeleri &amp; Mutfak Dolapları</span>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-400 leading-relaxed">
+                    Kahve köşesi ve farklı ölçülerdeki mutfak dolabı modellerimiz hakkında bilgi ve sipariş için bizimle iletişime geçebilirsiniz.
+                </p>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold mb-4">Hızlı Menü</h4>
+                <ul class="space-y-2.5 text-sm">
+                    <li><a href="#urunler" onclick="filterProducts('all')" class="hover:text-white transition">Tüm Modeller</a></li>
+                    <li><a href="#urunler" onclick="filterProducts('kahve')" class="hover:text-white transition">Kahve Köşeleri</a></li>
+                    <li><a href="#fiyat-listesi" class="hover:text-white transition">Fiyat Listesi</a></li>
+                    <li><a href="#guven" class="hover:text-white transition">Neden Biz?</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold mb-4">İletişim &amp; Sipariş</h4>
+                <div class="space-y-3 text-sm">
+                    <a href="tel:05418444403" class="flex items-center gap-2.5 hover:text-white transition">
+                        <i class="fa-solid fa-phone text-wood-200"></i>
+                        <span>0541 844 44 03</span>
+                    </a>
+                    <a href="https://wa.me/905418444403?text=Merhaba%2C%20Ta%C3%A7%20Mutfak%20%C3%BCr%C3%BCnleri%20i%C3%A7in%20ula%C5%9F%C4%B1yorum." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-whatsapp hover:bg-whatsappDark text-white font-semibold px-4 py-2.5 rounded-xl transition mt-1">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>WhatsApp ile Ulaşın</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-400">
+            <p>© <span id="year"></span> Taç Mutfak. Tüm hakları saklıdır.</p>
+            <p>İletişim Hattı: <a href="tel:05418444403" class="text-gray-200 hover:underline">0541 844 44 03</a></p>
+        </div>
+    </footer>
+
+    <!-- Sabit Sağ Alt WhatsApp Butonu -->
+    <a 
+        href="https://wa.me/905418444403?text=Merhaba%2C%20web%20sitenizdeki%20%C3%BCr%C3%BCnler%20i%C3%A7in%20bilgi%20almak%20istiyorum." 
+        target="_blank" 
+        rel="noopener noreferrer"
+        aria-label="WhatsApp üzerinden 0541 844 44 03 ile iletişime geçin"
+        class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 bg-whatsapp hover:bg-whatsappDark text-white font-bold pl-4 pr-5 py-3.5 rounded-full shadow-2xl transition transform hover:scale-105"
+    >
+        <span class="relative flex h-3 w-3">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
+        </span>
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+        <span class="text-sm">WhatsApp</span>
+    </a>
+
+    <script>
+        const WHATSAPP_NUMBER = '905418444403';
+
+        const priceRows = [
+            { label: '80 cm Kahve Köşesi', mdf: '7.500 TL', hgls: '—', mbr: '—', filterKey: 'kahve' },
+            { label: '120 cm Kahve Köşesi', mdf: '9.500 TL', hgls: '—', mbr: '—', filterKey: 'kahve' },
+            { label: '160 cm Kahve Köşesi', mdf: '11.500 TL', hgls: '—', mbr: '—', filterKey: 'kahve' },
+            { label: '120 cm Tek Kiler Dolaplı Kahve Köşesi', mdf: '11.500 TL', hgls: '—', mbr: '—', filterKey: 'kahve' },
+            { label: '160 cm 2 Kiler Dolaplı Kahve Köşesi', mdf: '15.000 TL', hgls: '—', mbr: '—', filterKey: 'kahve' },
+            { label: '305 cm', mdf: '26.500 TL', hgls: '32.000 TL', mbr: '33.000 TL', filterKey: '305' },
+            { label: '285 cm', mdf: '26.000 TL', hgls: '31.000 TL', mbr: '33.000 TL', filterKey: '285' },
+            { label: '265 cm', mdf: '25.000 TL', hgls: '30.000 TL', mbr: '31.000 TL', filterKey: '265' },
+            { label: '235 cm', mdf: '23.500 TL', hgls: '27.500 TL', mbr: '28.500 TL', filterKey: '235-membran' },
+            { label: '205 cm', mdf: '22.000 TL', hgls: '24.500 TL', mbr: '25.500 TL', filterKey: '205' },
+            { label: '175 cm', mdf: '20.000 TL', hgls: '—', mbr: '—', filterKey: '175' },
+            { label: '155 cm', mdf: '18.000 TL', hgls: '—', mbr: '—', filterKey: '155' },
+            { label: '125 cm', mdf: '16.000 TL', hgls: '—', mbr: '—', filterKey: '125' },
+            { label: '105 cm', mdf: '10.000 TL', hgls: '—', mbr: '—', filterKey: '105' },
+            { label: 'Buzdolabı Üstü', mdf: '4.500 TL', hgls: '5.500 TL', mbr: '6.000 TL', filterKey: 'ek-dolap' },
+            { label: 'Dikme', mdf: '1.500 TL', hgls: '—', mbr: '—', filterKey: 'ek-dolap' },
+            { label: 'Kiler', mdf: '8.000 TL', hgls: '9.000 TL', mbr: '—', filterKey: 'ek-dolap' },
+        ];
+
+        function buildWhatsAppLink(text) {
+            return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+        }
+
+        function renderPriceCell(label, materialName, priceValue) {
+            if (!priceValue || priceValue === '—') {
+                return `<td class="py-3.5 px-4 text-gray-400">—</td>`;
+            }
+            const msg = priceValue === 'Sorunuz'
+                ? `Merhaba, ${label} (${materialName}) için fiyat ve bilgi almak istiyorum.`
+                : `Merhaba, ${label} - ${materialName} (${priceValue}) için sipariş/bilgi almak istiyorum.`;
+            return `
+                <td class="py-3.5 px-4">
+                    <a href="${buildWhatsAppLink(msg)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-extrabold text-black hover:text-whatsappDark transition">
+                        <span>${priceValue}</span>
+                        <i class="fa-brands fa-whatsapp text-whatsapp text-sm"></i>
+                    </a>
+                </td>
+            `;
+        }
+
+        function renderPriceTable() {
+            const tbody = document.getElementById('price-table-body');
+            if (!tbody) return;
+
+            tbody.innerHTML = priceRows.map(row => {
+                const rowMsg = `Merhaba, ${row.label} modeli için bilgi ve fiyat almak istiyorum.`;
+                return `
+                    <tr class="hover:bg-wood-50/70 transition">
+                        <td class="py-3.5 px-4 font-bold text-anthracite whitespace-nowrap">${row.label}</td>
+                        ${renderPriceCell(row.label, 'MDF', row.mdf)}
+                        ${renderPriceCell(row.label, 'High Gloss', row.hgls)}
+                        ${renderPriceCell(row.label, 'Membran', row.mbr)}
+                        <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                            <div class="inline-flex items-center gap-2">
+                                <button type="button" onclick="filterProducts('${row.filterKey}'); document.getElementById('urunler').scrollIntoView({ behavior: 'smooth' });" class="px-2.5 py-1.5 rounded-lg bg-gray-100 hover:bg-anthracite hover:text-white text-xs font-semibold text-anthracite transition cursor-pointer">
+                                    Modeli Gör
+                                </button>
+                                <a href="${buildWhatsAppLink(rowMsg)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-whatsapp hover:bg-whatsappDark text-white text-xs font-semibold transition">
+                                    Sor
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function applySvgFallback(imgElement, variant, titleText) {
+            if (!imgElement || imgElement.dataset.fallbackApplied) return;
+            imgElement.dataset.fallbackApplied = 'true';
+
+            const safeTitle = String(titleText || 'TAÇ MUTFAK').replace(/[<>&"]/g, '');
+            const svgMarkup = `
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+                    <rect width="800" height="520" fill="#F7F3EE"/>
+                    <rect x="36" y="36" width="728" height="448" rx="24" fill="#FFFFFF" stroke="#D8C5AE" stroke-width="3"/>
+                    <rect x="90" y="90" width="620" height="150" rx="12" fill="#EDE4D8" stroke="#9C6B3F" stroke-width="2.5"/>
+                    <line x1="296" y1="90" x2="296" y2="240" stroke="#9C6B3F" stroke-width="2"/>
+                    <line x1="504" y1="90" x2="504" y2="240" stroke="#9C6B3F" stroke-width="2"/>
+                    <rect x="80" y="275" width="640" height="22" rx="6" fill="#9C6B3F"/>
+                    <rect x="90" y="297" width="620" height="135" rx="10" fill="#FAF7F2" stroke="#1E242B" stroke-width="2"/>
+                    <line x1="296" y1="297" x2="296" y2="432" stroke="#1E242B" stroke-width="2"/>
+                    <line x1="504" y1="297" x2="504" y2="432" stroke="#1E242B" stroke-width="2"/>
+                    <text x="400" y="175" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="800" fill="#1E242B">${safeTitle}</text>
+                    <text x="400" y="372" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" fill="#7D532E">Taç Mutfak • 0541 844 44 03</text>
+                </svg>
+            `.trim();
+
+            imgElement.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgMarkup);
+        }
+
+        function filterProducts(category) {
+            const cards = document.querySelectorAll('#products-grid .product-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.filter === category);
+            });
+
+            cards.forEach(card => {
+                const cats = (card.dataset.categories || '').split(/\s+/);
+                const matches = category === 'all' || cats.includes(category);
+                card.style.display = matches ? '' : 'none';
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const yearEl = document.getElementById('year');
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
+            }
+
+            const totalCards = document.querySelectorAll('#products-grid .product-card').length;
+            const countAllEl = document.getElementById('count-all');
+            if (countAllEl) {
+                countAllEl.textContent = totalCards;
+            }
+
+            renderPriceTable();
+            filterProducts('all');
+        });
+    </script>
+</body>
+</html>
